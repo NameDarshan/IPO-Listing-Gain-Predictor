@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IPO Listing Gain Predictor: A premium core-Java powered analytic dashboard predicting IPO listing gains based on GMP percentage, subscription rates, and category scores with advanced DSA and statistical correlation analytics.">
+    <title>IPO Listing Gain Predictor - Analytics Dashboard</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN for visual insights -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background glowing accent ambient lights -->
+    <div class="glow-orb glow-orb-1" aria-hidden="true"></div>
+    <div class="glow-orb glow-orb-2" aria-hidden="true"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">📊</div>
+                <h2 class="brand-name">IPO Predictor</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#dashboard" id="nav-dashboard"><span>🏠</span> Dashboard</a></li>
+                    <li><a href="#predictions-section" id="nav-table"><span>📈</span> Current Predictions</a></li>
+                    <li><a href="#historical-section" id="nav-historical"><span>📚</span> Historical Data</a></li>
+                    <li><a href="#dsa-section" id="nav-dsa"><span>🧠</span> DSA Architecture</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="version-tag">Java 17 Core Engine v1.0</span>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content Area -->
+        <main class="main-content">
+            <!-- Header Section -->
+            <header class="dashboard-header">
+                <div class="header-titles">
+                    <h1 class="page-title">IPO Listing Gain Predictor</h1>
+                    <p class="page-subtitle">Predictive analytics driven by GMP, subscription volumes, and mathematical weighting models.</p>
+                </div>
+                <div class="header-actions">
+                    <button id="btn-sync-data" class="btn btn-primary btn-glow">
+                        <span id="sync-icon" class="sync-icon">🔄</span> Sync Live Data
+                    </button>
+                </div>
+            </header>
+
+            <!-- Key Analytical Stat Cards -->
+            <section class="stats-grid" aria-label="Key Performance Indicators">
+                <!-- Stat Card: Total Checked -->
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon icon-blue">📊</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Analyzed IPOs</span>
+                        <h3 id="stat-total-count" class="stat-value">0</h3>
+                    </div>
+                </div>
+
+                <!-- Stat Card: Apply Recommendations -->
+                <div class="stat-card glass-panel accent-apply">
+                    <div class="stat-icon icon-green">🟢</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Apply Signals</span>
+                        <h3 id="stat-apply-count" class="stat-value val-apply">0</h3>
+                    </div>
+                </div>
+
+                <!-- Stat Card: Neutral Recommendations -->
+                <div class="stat-card glass-panel accent-neutral">
+                    <div class="stat-icon icon-yellow">🟡</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Neutral Signals</span>
+                        <h3 id="stat-neutral-count" class="stat-value val-neutral">0</h3>
+                    </div>
+                </div>
+
+                <!-- Stat Card: Avoid Recommendations -->
+                <div class="stat-card glass-panel accent-avoid">
+                    <div class="stat-icon icon-red">🔴</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Avoid Signals</span>
+                        <h3 id="stat-avoid-count" class="stat-value val-avoid">0</h3>
+                    </div>
+                </div>
+
+                <!-- Stat Card: Average Expected Listing Gain -->
+                <div class="stat-card glass-panel gradient-card">
+                    <div class="stat-info">
+                        <span class="stat-label text-white-50">Avg. Expected Gain</span>
+                        <h3 id="stat-avg-gain" class="stat-value text-white">0.0%</h3>
+                    </div>
+                    <div class="stat-icon icon-glow-white">📈</div>
+                </div>
+            </section>
+
+            <!-- Double Column Layout: PriorityQueue Top IPOs & Statistical Correlation -->
+            <div class="content-row">
+                <!-- Top 5 IPOs based on predicted gain (Max Heap visualization) -->
+                <section class="glass-panel col-left" aria-labelledby="top-ipos-title">
+                    <div class="panel-header">
+                        <div class="title-with-badge">
+                            <h2 id="top-ipos-title" class="panel-title">Top 5 IPO Rankings</h2>
+                            <span class="badge badge-indigo">PriorityQueue (Max Heap)</span>
+                        </div>
+                        <p class="panel-subtitle">Current highest gainers pulled dynamically in O(1) time complexity.</p>
+                    </div>
+                    
+                    <ol id="top-ipos-list" class="top-ranking-list">
+                        <!-- Dynamically filled with list items -->
+                        <div class="loading-state">Fetching rankings...</div>
+                    </ol>
+                </section>
+
+                <!-- Analytics/Correlation Card -->
+                <section class="glass-panel col-right" aria-labelledby="correlation-title">
+                    <div class="panel-header">
+                        <h2 id="correlation-title" class="panel-title">Predictor Accuracy Analysis</h2>
+                        <p class="panel-subtitle">Pearson Correlation Coefficients ($\rho$) computed in Java backend.</p>
+                    </div>
+                    <div class="correlation-stats">
+                        <div class="correlation-item">
+                            <div class="correlation-metric">
+                                <span class="corr-label">GMP vs. Listing Gain Correlation</span>
+                                <span id="corr-gmp-value" class="corr-value">0.00</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div id="corr-gmp-bar" class="progress-bar" style="width: 0%;"></div>
+                            </div>
+                            <small class="corr-desc">Measures the linear strength of Grey Market Premium forecasts.</small>
+                        </div>
+                        
+                        <div class="correlation-item">
+                            <div class="correlation-metric">
+                                <span class="corr-label">Subscription Rate vs. Gain Correlation</span>
+                                <span id="corr-sub-value" class="corr-value">0.00</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div id="corr-sub-bar" class="progress-bar" style="width: 0%;"></div>
+                            </div>
+                            <small class="corr-desc">Measures how public oversubscription demand drives listing premium.</small>
+                        </div>
+                    </div>
+                    <div class="correlation-note info-box">
+                        <span class="info-icon">💡</span>
+                        <p><strong>Pearson Coefficient Guide:</strong> Values near 1.0 indicate strong positive relation. Values close to 0 suggest weak correlation, showing where model adjustments may be required.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Predictions Table and Search/Filter Controls -->
+            <section id="predictions-section" class="glass-panel table-panel" aria-labelledby="table-title">
+                <div class="table-header-controls">
+                    <div class="panel-title-container">
+                        <h2 id="table-title" class="panel-title">All IPO Predictions</h2>
+                        <p class="panel-subtitle">Sortable listing of currently active market predictions.</p>
+                    </div>
+                    
+                    <!-- Search, Sort and Filter Toolbar -->
+                    <div class="filter-toolbar">
+                        <!-- Search Box -->
+                        <div class="form-group search-group">
+                            <input type="text" id="input-search" placeholder="Search IPO by name..." aria-label="Search IPO by name">
+                            <span class="search-icon-inside">🔍</span>
+                        </div>
+
+                        <!-- Category Filter -->
+                        <div class="form-group select-group">
+                            <label for="filter-category" class="sr-only">Category</label>
+                            <select id="filter-category" aria-label="Filter by Category">
+                                <option value="All">All Categories</option>
+                                <option value="Mainboard">Mainboard</option>
+                                <option value="SME">SME</option>
+                            </select>
+                        </div>
+
+                        <!-- Sort Column -->
+                        <div class="form-group select-group">
+                            <label for="select-sort" class="sr-only">Sort By</label>
+                            <select id="select-sort" aria-label="Sort By Field">
+                                <option value="name">Sort by: Name</option>
+                                <option value="gmp">Sort by: GMP %</option>
+                                <option value="subscription">Sort by: Subscription</option>
+                                <option value="gain">Sort by: Predicted Gain</option>
+                            </select>
+                        </div>
+
+                        <!-- Sort Order Toggle -->
+                        <button id="btn-sort-order" class="btn btn-secondary btn-icon" aria-label="Toggle Sort Order" title="Toggle Sort Order">
+                            <span id="sort-order-icon">↓</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="table-container">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">IPO Name</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">GMP %</th>
+                                <th scope="col">Subscription Rate</th>
+                                <th scope="col">Predicted Listing Gain</th>
+                                <th scope="col">Recommendation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ipo-table-body">
+                            <!-- Dynamic Table Rows -->
+                            <tr>
+                                <td colspan="6" class="loading-state">Loading prediction data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Historical Data Comparison Section -->
+            <section id="historical-section" class="glass-panel chart-panel" aria-labelledby="historical-title">
+                <div class="panel-header">
+                    <h2 id="historical-title" class="panel-title">Historical IPO Comparison</h2>
+                    <p class="panel-subtitle">Validation of Grey Market Premium versus actual listing gains of recent listings.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="historicalChart" aria-label="Historical IPO Comparison Chart" role="img"></canvas>
+                </div>
+            </section>
+
+            <!-- DSA & Architectural Description Section -->
+            <section id="dsa-section" class="glass-panel info-panel" aria-labelledby="dsa-title">
+                <div class="panel-header">
+                    <h2 id="dsa-title" class="panel-title">DSA & System Architecture</h2>
+                    <p class="panel-subtitle">Under the hood details: CS concepts implemented within the Java 17 Core Engine.</p>
+                </div>
+                <div class="dsa-grid">
+                    <div class="dsa-card">
+                        <span class="dsa-icon">🔍</span>
+                        <h3>HashMap Cache Storage</h3>
+                        <p>IPO listings are indexed as key-value pairs (`Map&lt;String, IPO&gt;`) enabling constant-time ($O(1)$) name lookups, caching calculations, and preventing duplicate processing during synchronization cycles.</p>
+                    </div>
+                    <div class="dsa-card">
+                        <span class="dsa-icon">👑</span>
+                        <h3>PriorityQueue Max Heap</h3>
+                        <p>The "Top 5 IPO Rankings" utilizes a Max Heap structure (`PriorityQueue&lt;IPO&gt;` with a custom comparator), making extraction of the top listings efficient ($O(\log N)$ inserts and removals).</p>
+                    </div>
+                    <div class="dsa-card">
+                        <span class="dsa-icon">⚡</span>
+                        <h3>Java 17 Streams API</h3>
+                        <p>Data filtering (for search/category selection) and mathematical aggregation (average listing calculations and Pearson correlation coefficients) are processed concurrently using Java Streams pipeline transformations.</p>
+                    </div>
+                    <div class="dsa-card">
+                        <span class="dsa-icon">⚖️</span>
+                        <h3>Comparator Interface</h3>
+                        <p>Sorting parameters are dynamic. The engine instantiates distinct `Comparator&lt;IPO&gt;` implementations using lambda functions to allow ordering by GMP, Subscription rates, or Predicted Listing Gains.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>&copy; 2026 IPO Listing Gain Predictor. Designed for CS Portfolio & AI-ML Analysis. Powered by Java 17, PostgreSQL, and Chart.js.</p>
+    </footer>
+
+    <!-- App Script -->
+    <script src="script.js"></script>
+</body>
+</html>
